@@ -1,12 +1,10 @@
-# NOEL-V-RISC-V-SoC-Adaptation-for-AMD-Versal-VCK190
+# NOEL-V RISC-V SoC on AMD Versal VCK190 – Hardware Bring-up
 
 ## Overview
 
-This repository documents the adaptation of the GRLIB-based NOEL-V RISC-V processor system for the AMD Versal VCK190 FPGA platform.
+This repository documents the build, FPGA programming, and hardware bring-up of the existing GRLIB-based NOEL-V RISC-V processor system targeting the AMD Versal VCK190 FPGA platform.
 
-The work focuses on configuring the Versal platform integration and establishing hardware-level connectivity with the NOEL-V processor.
-
-The implementation uses the Versal Control, Interfaces and Processing System (CIPS) IP for platform-level clock, reset, and JTAG integration.
+The work involved setting up the existing NOEL-V VCK190 project with the available Vivado version, generating the Versal Programmable Device Image (PDI), programming the FPGA, and establishing JTAG-based hardware communication using GRMON.
 
 ## Target Platform
 
@@ -21,70 +19,96 @@ The implementation uses the Versal Control, Interfaces and Processing System (CI
 | Debug Tool | GRMON 4.1.2 |
 | Hardware Interface | JTAG |
 
-## Implementation Details
+## Work Performed
 
 The following activities were carried out:
 
-- Adapted the existing GRLIB NOEL-V design for the AMD Versal VCK190 platform.
-- Configured the Versal CIPS block design.
-- Integrated the PL reference clock and reset signals.
-- Configured the JTAG debug connectivity through the Versal platform.
-- Generated the FPGA implementation using Vivado 2024.2.
+- Set up the existing GRLIB NOEL-V VCK190 project using Vivado 2024.2.
+- Updated the project configuration to reflect the available Vivado version.
+- Executed FPGA synthesis and implementation successfully.
+- Generated the Versal Programmable Device Image (PDI).
+- Successfully programmed the generated PDI onto the VCK190 FPGA.
 - Established JTAG communication with the FPGA using GRMON 4.1.2.
+- Verified detection of the NOEL-V processor and its associated debug infrastructure.
 
 ## Design and Build Flow
 
-1. Obtain the appropriate GRLIB GPL 2026.3 distribution.
-2. Apply the VCK190-related modifications provided in this repository.
-3. Open the NOEL-V VCK190 project in Vivado 2024.2.
-4. Generate the Versal block design and required output products.
-5. Run synthesis and implementation.
-6. Generate the Versal device image (PDI).
-7. Connect the VCK190 board and establish JTAG communication using GRMON.
+The following steps describe the overall build and hardware bring-up process:
 
-**Note:** Exact build commands and project setup may depend on the GRLIB installation and the original project configuration.
+1. Obtain the GRLIB GPL 2026.3 distribution.
+2. Navigate to the existing `noelv-xilinx-vck190` project.
+3. Configure the project to use Vivado 2024.2.
+4. Generate the required Versal block design output products.
+5. Execute synthesis and implementation.
+6. Generate the Versal Programmable Device Image (PDI).
+7. Connect the VCK190 board and program the generated PDI.
+8. Establish JTAG communication with the target using GRMON 4.1.2.
+9. Verify NOEL-V processor and debug component detection.
+
+**Note:** The build process depends on the original GRLIB project configuration and the appropriate tool installation.
 
 ## Verification Results
 
-The following results have been obtained:
+The existing NOEL-V design was successfully built and brought up on the AMD Versal VCK190 FPGA.
+
+The following results were obtained:
 
 - Vivado synthesis completed successfully.
 - Vivado implementation completed successfully.
-- Hardware Manager detected the Versal XCVC1902 device.
-- GRMON 4.1.2 established JTAG communication with the target.
-- NOEL-V processor and associated debug components were detected.
-- AHB Debug UART and AHB/APB bridge were detected.
+- Versal PDI generated successfully.
+- PDI programmed successfully onto the VCK190 FPGA.
+- Vivado Hardware Manager detected the Versal XCVC1902 device.
+- GRMON 4.1.2 successfully established JTAG communication with the target.
+- NOEL-V RISC-V processor and associated debug components were detected.
 
-These results demonstrate successful platform-level integration and hardware debug connectivity. Full software execution and Linux boot validation are outside the scope of the verification reported here.
+### GRMON Hardware Detection
+
+The following components were identified through GRMON:
+
+- NOEL-V RISC-V processor
+- RISC-V Debug Module
+- AHB Debug UART
+- JTAG Debug Link
+- AHB/APB bridge
+- Generic AHB ROM
+
+These results confirm successful FPGA programming and hardware-level communication with the NOEL-V system.
+
+**Scope:** This work covers FPGA build, PDI programming, and hardware-level debug connectivity. Full software execution and Linux boot validation have not been established as part of this work.
 
 ## Repository Structure
 
 ```text
-noelv-vck190/
+NOEL-V-VCK190-Hardware-Bringup/
+│
 ├── README.md
-├── rtl/
-├── scripts/
-├── constraints/
 ├── docs/
+│   ├── vivado_implementation.png
+│   ├── pdi_programming.png
+│   └── grmon_detection.png
+│
 └── .gitignore
 ```
 
-## Tools Used
+*The `docs/` folder contains screenshots documenting the build and hardware verification process.*
+
+## Tools and Technologies
 
 - AMD Vivado 2024.2
 - GRLIB GPL 2026.3
 - GRMON 4.1.2
-- Verilog / VHDL
+- VHDL / Verilog
+- JTAG Debug Interface
 - AMD Versal VCK190 Evaluation Board
 
 ## Acknowledgements
 
-This work is based on the existing GRLIB NOEL-V RISC-V processor design and associated platform infrastructure.
+This work uses the existing GRLIB NOEL-V RISC-V processor design and associated platform infrastructure.
 
 The original GRLIB and NOEL-V design belong to their respective authors and maintainers. Please refer to the applicable licences and documentation.
 
 ## Author
 
-Aakarsh Singh  
+**Aakarsh Singh**  
 B.Tech, Electronics and Communication Engineering  
 KIIT, Bhubaneswar
