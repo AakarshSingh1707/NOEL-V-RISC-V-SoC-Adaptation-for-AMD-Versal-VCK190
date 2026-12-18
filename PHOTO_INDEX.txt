@@ -1,0 +1,12 @@
+NOEL-V / Versal VCK190 hardware bring-up evidence
+
+01_grmon_initial_detection.jpg - GRMON startup and NOEL-V detection.
+02_grmon_system_information.jpg - GRMON system information.
+03_grmon_peripheral_detection.jpg - GRMON peripheral listing.
+04_grmon_peripheral_details.jpg - Additional GRMON peripheral details.
+05_vck190_board_photo.jpg - Photograph of the physical FPGA board.
+06_noelv_vivado_design_runs.jpg - Vivado design-runs status for the main NOEL-V project.
+07_vck190_test_project_summary.jpg - Separate vck190_test project summary showing VCK190 board part and synthesis status.
+08_noelv_implementation_summary.jpg - Main NOEL-V project implementation summary.
+
+Note: The main GRLIB project retained BOARD=ada-adm-pa100-vc1902. The separate vck190_test project used the VCK190 board definition.
